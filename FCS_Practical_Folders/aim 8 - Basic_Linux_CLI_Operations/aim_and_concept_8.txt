@@ -1,0 +1,15 @@
+Student Name: **Prachi**
+Roll No: **2610990729**
+Course: Fundamentals of Computer Science (26CSE0107)
+
+EXPERIMENT 8:
+To learn and execute basic Linux command-line operations for file management, directory navigation, file viewing, and obtaining command help through the terminal.
+
+AIM:
+Introduce the Linux Command-Line Interface (CLI), establishing foundational skills for navigating the filesystem hierarchy, performing file and directory management, inspecting textual data, and utilizing built-in documentation to independently discover command parameters.
+
+CONCEPT USED:
+- Navigation & Path Traversal: pwd, ls (-l, -la, -R), cd (/tmp, ~), absolute vs. relative paths.
+- File & Directory Creation/Manipulation: mkdir -p, touch, echo redirection (>), cp, mv (moving and renaming), rm -i / rm -r -i, rmdir.
+- File Inspection Utilities: cat (-n), less, head -n, tail -n.
+- Help & Documentation Systems: whatis, --help flag, man, man -k (keyword search), info.

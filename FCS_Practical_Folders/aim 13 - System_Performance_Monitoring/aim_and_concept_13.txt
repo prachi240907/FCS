@@ -1,0 +1,13 @@
+Student Name: **Prachi**
+Roll No: **2610990729**
+Course: Fundamentals of Computer Science (26CSE0107)
+
+EXPERIMENT 13:
+System performance monitoring using top, htop, vmstat, iostat and free (CPU, memory, disk and processes)
+
+AIM:
+Analyze computer system performance by monitoring CPU utilization, memory usage, disk activity, and running processes using Linux system monitoring commands such as top, htop, vmstat, iostat, and free.
+
+CONCEPT USED:
+- Real-Time Process & Resource Monitoring: top (PID, USER, PR, NI, VIRT, RES, SHR, S, %CPU, %MEM, TIME+, COMMAND; press q to quit), htop (interactive resource & process view; press F10 or q to quit), ps aux --sort=-%cpu.
+- Virtual Memory, CPU & I/O Telemetry: vmstat (and vmstat <interval>; processes, memory, swap, I/O, system, CPU), iostat (and iostat <interval> from sysstat package; avg-cpu %user, %nice, %system, %iowait, %steal, %idle, and device tps, kB_read/s, kB_wrtn/s), free -h (memory & swap usage).

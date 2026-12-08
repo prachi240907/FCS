@@ -1,0 +1,14 @@
+Student Name: **Prachi**
+Roll No: **2610990729**
+Course: Fundamentals of Computer Science (26CSE0107)
+
+EXPERIMENT 11:
+Cloud-based virtual machine: creating an Ubuntu VM on Google Cloud Compute Engine and performing basic Linux operations
+
+AIM:
+Create and configure a cloud-based virtual machine and perform basic Linux operations on the virtual machine.
+
+CONCEPT USED:
+- Cloud Virtual Machine (VM): Software-based computer hosted on cloud infrastructure and accessed remotely over the Internet via SSH.
+- Google Cloud Compute Engine Provisioning: Navigation Menu -> Compute Engine -> VM Instances -> Create Instance, VM configuration parameters (VM name, OS, machine type, boot disk, network).
+- Linux CLI Inspection & File Operations: pwd, ls, mkdir, cd, echo redirection, cat, whoami, free -h, df -h, uname -a.

@@ -1,0 +1,142 @@
+Student Name: **Prachi**
+Roll No: **2610990729**
+Course: Fundamentals of Computer Science (26CSE0107)
+
+EXPERIMENT 8 - REMAINING CONTENT (Excluding Screenshots/Images)
+
+Learning Outcomes:
+- Navigate the Linux directory tree using absolute and relative pathnames with pwd, cd, and ls.
+- Perform standard file and directory management tasks, including creation (touch, mkdir), copying (cp), moving/renaming (mv), and removal (rm, rmdir).
+- Inspect and analyze text file contents using whole-file output (cat), paginated viewing (less), and head/tail viewing (head, tail).
+- Retrieve command documentation and syntax assistance directly from the terminal using man, whatis, info, and --help flags.
+
+Procedure:
+
+1.1. Environment Navigation & Inspection: Directory Traversal
+Verify your current location in the filesystem hierarchy and explore directory contents using various flags.
+  pwd
+  ls
+  ls -l
+  ls -la
+  cd /tmp
+  pwd
+  cd ~
+
+2.2. Directory & File Creation: Creation & Structure
+Construct a structured directory hierarchy and create sample text files.
+  mkdir -p ~/cli_lab/notes ~/cli_lab/data
+  cd ~/cli_lab
+  touch notes/day1.txt notes/day2.txt data/dataset1.csv
+  ls -R
+
+3.3. File Copying, Moving, and Renaming: File Manipulation
+Manipulate files across directories and perform renaming operations.
+  echo "Linux CLI Fundamentals - Day 1 Notes" > notes/day1.txt
+  echo "Linux CLI Fundamentals - Day 2 Notes" > notes/day2.txt
+  cp notes/day1.txt notes/day1_backup.txt
+  mv notes/day1_backup.txt data/
+  mv notes/day2.txt notes/day2_archived.txt
+  ls -l notes data
+
+4.4. Viewing File Contents: File Content Inspection
+Inspect text file contents using different utilities tailored for short and long files.
+  cat notes/day1.txt
+  cat -n notes/day1.txt notes/day2_archived.txt
+  less /etc/services
+  head -n 5 /etc/passwd
+  tail -n 5 /etc/passwd
+
+5.5. Obtaining Command Assistance & Documentation: Help Systems
+Learn how to independently research command parameters and system utility usage.
+  whatis cp
+  whatis ls
+  cp --help
+  man mkdir
+  man -k "directory"
+
+6.6. Directory & File Removal: Safe Cleanup
+Safely delete test files and empty directories using interactive confirmation flags.
+  cd ~
+  rm -i ~/cli_lab/data/day1_backup.txt ~/cli_lab/data/dataset1.csv
+  rmdir ~/cli_lab/data
+  rm -r -i ~/cli_lab
+
+Command Quick-Reference Summary:
+- Navigation:
+  * pwd: Print working directory (No standard options)
+  * ls: List contents (-l long format, -a show hidden, -h human-readable sizes)
+  * cd: Change directory (~ home, .. parent, - previous folder, / root directory)
+- Management:
+  * mkdir: Make directory (-p create parent paths as needed, -v verbose)
+  * touch: Create empty file / update timestamp (No standard options for simple creation)
+  * cp: Copy files/directories (-r recursive for folders, -i interactive mode)
+  * mv: Move or rename files/directories (-i interactive mode, -v verbose)
+  * rm: Remove files or directories (-r recursive, -f force, -i interactive prompt)
+- Viewing:
+  * cat: Display entire file (-n number all lines)
+  * less: Interactive paginated viewer (-N show line numbers; press / to search, q to quit)
+  * head / tail: View top or bottom lines (-n <count> number of lines to output)
+- Help System:
+  * man: Comprehensive manual page (Section numbers, e.g., man 1 ls, man 2 read)
+  * whatis: One-line summary lookup (No standard options)
+  * --help: Inline flag for quick options (Added after almost any command, e.g., rm --help)
+
+Sample Output (Ubuntu 24.04 cloud VM) - Experiment 8:
+Terminal: root@vm: ~/fcs_lab
+================== Experiment 8: Basic Linux command-line operations ==================
+root@vm:/root/fcs_lab$ mkdir -p ~/cli_lab/notes ~/cli_lab/data
+root@vm:/root/fcs_lab$ cd ~/cli_lab
+root@vm:/root/cli_lab$ touch notes/day1.txt notes/day2.txt data/dataset1.csv
+root@vm:/root/cli_lab$ ls -R
+.:
+data
+notes
+
+./data:
+dataset1.csv
+
+./notes:
+day1.txt
+day2.txt
+
+root@vm:/root/cli_lab$ echo "Linux CLI Fundamentals - Day 1 Notes" > notes/day1.txt
+root@vm:/root/cli_lab$ echo "Linux CLI Fundamentals - Day 2 Notes" > notes/day2.txt
+root@vm:/root/cli_lab$ cp notes/day1.txt notes/day1_backup.txt
+root@vm:/root/cli_lab$ mv notes/day1_backup.txt data/
+root@vm:/root/cli_lab$ mv notes/day2.txt notes/day2_archived.txt
+root@vm:/root/cli_lab$ ls -l notes data
+data:
+total 4
+-rw-r--r-- 1 root root  0 Nov 27 06:44 dataset1.csv
+-rw-r--r-- 1 root root 37 Nov 27 06:44 day1_backup.txt
+
+notes:
+total 8
+-rw-r--r-- 1 root root 37 Nov 27 06:44 day1.txt
+-rw-r--r-- 1 root root 37 Nov 27 06:44 day2_archived.txt
+
+root@vm:/root/cli_lab$ cat -n notes/day1.txt notes/day2_archived.txt
+     1  Linux CLI Fundamentals - Day 1 Notes
+     2  Linux CLI Fundamentals - Day 2 Notes
+root@vm:/root/cli_lab$ head -n 3 /etc/passwd; tail -n 3 /etc/passwd
+root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+bin:x:2:2:bin:/bin:/usr/sbin/nologin
+messagebus:x:100:101::/nonexistent:/usr/sbin/nologin
+polkitd:x:997:997:User for polkitd:/:/usr/sbin/nologin
+claude:x:999:1001::/home/claude:/bin/bash
+root@vm:/root/cli_lab$ whatis cp
+cp: nothing appropriate.
+root@vm:/root/cli_lab$ cp --help | head -4
+Usage: cp [OPTION]... [-T] SOURCE DEST
+  or:  cp [OPTION]... SOURCE... DIRECTORY
+  or:  cp [OPTION]... -t DIRECTORY SOURCE...
+Copy SOURCE to DEST, or multiple SOURCE(s) to DIRECTORY.
+root@vm:/root/cli_lab$ cd && rm -rv ~/cli_lab
+removed '/root/cli_lab/notes/day2_archived.txt'
+removed '/root/cli_lab/notes/day1.txt'
+removed directory '/root/cli_lab/notes'
+removed '/root/cli_lab/data/dataset1.csv'
+removed '/root/cli_lab/data/day1_backup.txt'
+removed directory '/root/cli_lab/data'
+removed directory '/root/cli_lab'

@@ -1,0 +1,94 @@
+Student Name: **Prachi**
+Roll No: **2610990729**
+Course: Fundamentals of Computer Science (26CSE0107)
+
+EXPERIMENT 3 - REMAINING CONTENT (Excluding Screenshots/Images)
+
+Learning Outcomes:
+- Identify the current working directory path using pwd (in both logical and physical modes).
+- Navigate the filesystem tree efficiently using standard shortcuts and path arguments with cd.
+- Construct nested directory structures and set default directory permissions using mkdir.
+- Remove empty single and nested directory trees safely using rmdir.
+- Apply command-line options (-p, -m, -v, -L, -P) to control directory operations.
+
+Procedure:
+
+i) pwd (Print Working Directory)
+Prints the full absolute path of the current working directory to standard output.
+  pwd [OPTION]
+  - -L (Logical): Prints the environment $PWD value, including symbolic link paths (default behavior).
+  - -P (Physical): Resolves all symbolic links and displays the actual physical directory path on the storage volume.
+
+Example:
+  # Example: If 'link_dir' points to '/var/www/html'
+  cd link_dir
+  pwd -L    # Output: /home/user/link_dir
+  pwd -P    # Output: /var/www/html
+
+ii) cd (Change Directory)
+Changes the shell working directory to the target directory specified.
+  cd [OPTION] [DIRECTORY]
+  - cd or cd ~: Changes to the current user's home directory ($HOME).
+  - cd ..: Moves up one level to the parent directory.
+  - cd -: Toggles back to the previous working directory recorded in $OLDPWD.
+  - cd /: Switches directly to the root directory.
+  - -P: Forces cd to navigate through physical directory paths rather than following symbolic links.
+
+iii) mkdir (Make Directories)
+Creates one or more new directories at the specified paths.
+  mkdir [OPTIONS] DIRECTORY...
+  - -p (--parents): Creates parent directories as needed without throwing an error if they already exist. Essential for building deep paths in one command.
+  - -m (--mode): Sets directory permission bits (like chmod) at creation time rather than applying the system umask.
+  - -v (--verbose): Displays a message for every created directory.
+
+Example:
+  # Creates deep subfolder structure and sets permissions to 755 (rwxr-xr-x)
+  mkdir -pm 755 app/build/logs/2026
+
+iv) rmdir (Remove Empty Directories)
+Deletes empty directories. It acts as a safety tool because it refuses to delete folders containing files or other subdirectories.
+  rmdir [OPTIONS] DIRECTORY...
+  - -p (--parents): Removes the specified directory and its empty parent directories recursively.
+  - -v (--verbose): Outputs diagnostic information for every directory processed.
+  - --ignore-fail-on-non-empty: Suppresses failure messages if a directory cannot be removed because it contains files.
+
+Example:
+  # Safely removes 'nested', then 'parent', then 'grandparent' if all are empty
+  rmdir -pv grandparent/parent/nested
+
+Sample Output (Ubuntu 24.04 cloud VM) - Experiment 3:
+Terminal: root@vm: ~/fcs_lab
+==== Experiment 3: Directory-oriented commands - cd, pwd, mkdir, rmdir ====
+root@vm:/root/fcs_lab$ mkdir ~/dir_lab && cd ~/dir_lab && pwd
+/root/dir_lab
+root@vm:/root/dir_lab$ mkdir -pm 755 app/build/logs/2026
+root@vm:/root/dir_lab$ ls -lR app
+app:
+total 4
+drwxr-xr-x 3 root root 4096 Nov 27 06:44 build
+
+app/build:
+total 4
+drwxr-xr-x 3 root root 4096 Nov 27 06:44 logs
+
+app/build/logs:
+total 4
+drwxr-xr-x 2 root root 4096 Nov 27 06:44 2026
+
+app/build/logs/2026:
+total 0
+root@vm:/root/dir_lab$ cd app/build && pwd
+/root/dir_lab/app/build
+root@vm:/root/dir_lab/app/build$ cd -
+/root/dir_lab
+root@vm:/root/dir_lab$ mkdir -p /tmp/real_dir && ln -s /tmp/real_dir ~/link_dir
+root@vm:/root/dir_lab$ cd ~/link_dir && pwd -L && pwd -P
+/root/link_dir
+/tmp/real_dir
+root@vm:/root/link_dir$ cd ~/dir_lab
+root@vm:/root/dir_lab$ mkdir -p grandparent/parent/nested
+root@vm:/root/dir_lab$ rmdir -pv grandparent/parent/nested
+rmdir: removing directory, 'grandparent/parent/nested'
+rmdir: removing directory, 'grandparent/parent'
+rmdir: removing directory, 'grandparent'
+root@vm:/root/dir_lab$ cd && rm -rf ~/dir_lab ~/link_dir /tmp/real_dir

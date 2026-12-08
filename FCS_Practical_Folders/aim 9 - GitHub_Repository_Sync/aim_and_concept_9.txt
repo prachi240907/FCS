@@ -1,0 +1,14 @@
+Student Name: **Prachi**
+Roll No: **2610990729**
+Course: Fundamentals of Computer Science (26CSE0107)
+
+EXPERIMENT 9:
+To create and manage a GitHub repository and synchronize local and remote repositories using basic Git commands.
+
+AIM:
+Equip students with core competencies in remote version control management using Git and GitHub, establishing practical fluency in linking local repositories to remote cloud hosts, publishing code snapshots, cloning existing repositories, and synchronizing changes across distributed development environments.
+
+CONCEPT USED:
+- Remote Version Control & Authentication: GitHub remote repositories (HTTPS / SSH URLs), SSH keys or Personal Access Tokens (PAT).
+- Branching & Remote Linking: git branch -M main, git remote add origin <url>, git remote -v.
+- Publishing, Cloning & Synchronization: git push -u origin main, git push, git clone <url> [dir], git fetch <remote>, git pull <remote> <branch> (fetch + merge), git log --oneline.

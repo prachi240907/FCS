@@ -1,0 +1,234 @@
+Student Name: **Prachi**
+Roll No: **2610990729**
+Course: Fundamentals of Computer Science (26CSE0107)
+
+EXPERIMENT 1 - REMAINING CONTENT (Excluding Screenshots/Images)
+
+=== 1(a) INSTALLATION: CONFIGURATION & CUSTOMISATIONS OF LINUX ===
+
+Specific Learning Outcomes:
+1. Prepare the Environment: Download and install Oracle VM VirtualBox and a Linux ISO file (e.g., Ubuntu).
+2. Configure the Virtual Machine: Create a new VM instance with appropriate hardware settings (allocated RAM, CPU cores, and virtual disk size).
+3. Execute the OS Installation: Boot from the ISO image, complete the Linux setup wizard, and configure initial user credentials.
+4. Verify Functionality: Launch the Linux VM, verify basic system settings, and enable VirtualBox Guest Additions for smooth screen scaling and clipboard integration.
+
+Procedure:
+1. Introduction to Linux:
+Linux is a Unix-like operating system kernel initially developed by Linus Torvalds in 1991. It is the core component of many different Linux distributions, which are complete operating systems built around the Linux kernel. Linux is open-source, meaning its source code is freely available for anyone to view, modify, and distribute under the terms of its respective licenses, such as the GNU General Public License (GPL). Due to its open nature, Linux has become widely adopted in various computing environments, including servers, desktops, embedded systems, mobile devices, and supercomputers. It is known for its stability, security, performance, and support for a wide range of hardware architectures.
+
+Process for Installation:
+1.) Visit the official VirtualBox website (https://www.virtualbox.org/) and download the appropriate version for your operating system. Follow the installation instructions to install VirtualBox on your computer.
+2.) Choose a Linux distribution you want to install. Popular choices include Ubuntu, Fedora, Debian, CentOS, etc. Download the ISO file of the distribution from its official website.
+3.) Open VirtualBox and click on the "New" button. Select the type of operating system you are installing (e.g., Linux). Choose the version that matches your Linux distribution (e.g., Ubuntu 20.04). Click "Next".
+4.) Choose the amount of RAM to allocate to the virtual machine. Ensure you allocate enough memory for smooth operation but leave enough for your host system. Click "Next".
+5.) Select "Create a virtual hard disk now" and click "Create".
+6.) Select the default option "VDI (VirtualBox Disk Image)" and click "Next".
+7.) Choose either "Dynamically allocated" or "Fixed size" depending on your preference. "Dynamically allocated" will only use space on your physical disk as needed, while "Fixed size" will allocate all the space immediately. Click "Next".
+8.) Choose the location where you want to store the virtual hard disk file and specify its size. Click "Create".
+9.) Select the virtual machine you just created and click "Settings". Under "System", you can adjust the boot order and enable or disable features like EFI, IO APIC, etc. Under "Display", you can adjust video memory and enable 3D acceleration if needed. Under "Storage", select the empty disk and choose the Linux ISO file you downloaded earlier as the optical drive.
+10.) Start the virtual machine by clicking on the "Start" button. The Linux installation process should begin. Follow the on-screen instructions to install Linux. Make sure to select the appropriate options for language, keyboard layout, timezone, disk partitioning, etc. Once the installation is complete, eject the ISO image from the virtual optical drive and restart the virtual machine.
+
+Configuration and Customization of Linux:
+(Covered in VM settings, system verification, and terminal commands.)
+
+Sample Output (Ubuntu 24.04 cloud VM) - Experiment 1(a):
+Terminal: root@vm: ~/fcs_lab
+==== Experiment 1(a): Installation, configuration & customisation of Linux ====
+root@vm:/root/fcs_lab$ lsb_release -a 2>/dev/null || head -4 /etc/os-release
+Distributor ID: Ubuntu
+Description:    Ubuntu 24.04.5 LTS
+Release:        24.04
+Codename:       noble
+
+root@vm:/root/fcs_lab$ uname -a
+Linux vm 6.18.44-fc-v880 #1 SMP PREEMPT_DYNAMIC @0 x86_64 x86_64 x86_64 GNU/Linux
+
+root@vm:/root/fcs_lab$ hostnamectl 2>/dev/null | head -8
+
+root@vm:/root/fcs_lab$ whoami; date
+root
+Fri Nov 27 06:44:05 UTC 2026
+
+
+=== 1(b) INTRODUCTION TO GCC COMPILER: BASICS OF GCC, COMPILATION OF PROGRAM, EXECUTION OF PROGRAM ===
+
+Learning Outcomes:
+- Explain the role and modular structure (Frontend, Middle-end, Backend) of the GCC compiler system.
+- Identify and differentiate the four sequential stages of compilation (Preprocessing, Compilation, Assembly, and Linking).
+- Execute terminal commands using key GCC flags (-E, -S, -c, -o, -Wall) to control build outputs.
+- Inspect intermediate build files (.i, .s, .o) to diagnose translation issues and understand code transformation.
+- Run generated binaries in a Linux/Unix environment and check process exit codes.
+
+Procedure - Basics of GCC Compiler:
+The GCC (GNU Compiler Collection) is a suite of programming language compilers developed by the GNU Project. It is a free and open-source set of compilers that support various programming languages, including C, C++, Fortran, Ada, and others. The primary goal of GCC is to provide a high-performance, efficient, and portable compiler infrastructure for these languages.
+
+Installation of GCC on Linux:
+By default, it comes with most Linux distributions. Verify with:
+  gcc --version
+
+If not installed:
+Step 1: Update the package list:
+  sudo apt update
+
+Step 2: Install the build-essential package (contains gcc, g++, make utility, etc.):
+  sudo apt install build-essential
+
+Step 3: Verify the installation:
+  gcc --version
+
+Compilation and Execution Steps:
+- Directory and timestamp exploration commands used in lab:
+  ls, mkdir g4, cd g4, touch g4.txt, cat g4.txt, nano g4.txt, ls -lu g4.txt, ls -l, ls -lc, stat g4.txt, touch -at 200001181025.16 g4.txt, touch -mt 200001181025.16 g4.txt, rm g4.txt, rmdir g4
+
+Create a basic C program "Hello world!" in hello.c:
+#include <stdio.h>
+int main(void) {
+    printf("Hello, GCC!\n");
+    return 0;
+}
+
+Compile and run:
+  touch hello.c
+  vi hello.c
+  cat hello.c
+  gcc hello.c
+  ./a.out
+
+Sample Output (Ubuntu 24.04 cloud VM) - Experiment 1(b):
+Terminal: root@vm: ~/fcs_lab
+==== Experiment 1(b): Introduction to GCC compiler - compilation & execution ====
+root@vm:/root/fcs_lab$ gcc --version | head -1
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
+root@vm:/root/fcs_lab$ cat -n hello.c
+     1  #include <stdio.h>
+     2  int main(void) {
+     3      printf("Hello, GCC!\n");
+     4      return 0;
+     5  }
+
+root@vm:/root/fcs_lab$ gcc -Wall -c hello.c   # compile to object file hello.o
+root@vm:/root/fcs_lab$ gcc hello.o -o hello   # link
+root@vm:/root/fcs_lab$ ./hello
+Hello, GCC!
+
+root@vm:/root/fcs_lab$ ls -l hello.c hello.o hello
+-rwxr-xr-x 1 root root 15960 Nov 27 06:44 hello
+-rw-r--r-- 1 root root    81 Nov 27 06:44 hello.c
+-rw-r--r-- 1 root root  1496 Nov 27 06:44 hello.o
+
+
+=== 1(c) TIME STAMPING, AUTOMATING THE EXECUTION USING MAKEFILE ===
+
+Source Files:
+
+1. main.c:
+#include <stdio.h>
+#include "calc.h"
+
+int main(void) {
+    int a, b, c;
+    printf("Welcome to main\n");
+    a = add(3, 4);
+    printf("sum is %d\n", a);
+    b = sub(3, 2);
+    printf("sub is %d\n", b);
+    c = mul(3, 2);
+    printf("mul is %d\n", c);
+    return 0;
+}
+
+2. add.c:
+#include <stdio.h>
+#include "calc.h"
+
+int add(int a, int b) {
+    return a + b;
+}
+
+3. sub.c:
+#include <stdio.h>
+#include "calc.h"
+
+int sub(int a, int b) {
+    return a - b;
+}
+
+4. mul.c:
+#include <stdio.h>
+#include "calc.h"
+
+int mul(int a, int b) {
+    return a * b;
+}
+
+5. calc.h:
+int add(int, int);
+int sub(int, int);
+int mul(int, int);
+
+Makefile:
+test.exe: main.o add.o sub.o mul.o
+	gcc -o test.exe main.o add.o sub.o mul.o
+
+main.o: main.c calc.h
+	gcc -c main.c
+
+add.o: add.c calc.h
+	gcc -c add.c
+
+sub.o: sub.c calc.h
+	gcc -c sub.c
+
+mul.o: mul.c calc.h
+	gcc -c mul.c
+
+clean:
+	rm -f *.o test.exe
+
+Sample Output (Ubuntu 24.04 cloud VM) - Experiment 1(c):
+Terminal: root@vm: ~/fcs_lab
+==== Experiment 1(c): Time stamping & automating execution using a makefile ====
+root@vm:/root/fcs_lab$ touch File2.txt
+root@vm:/root/fcs_lab$ stat File2.txt | tail -5
+  Access: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)
+  Access: 2026-11-27 06:44:06.018926044 +0000
+  Modify: 2026-11-27 06:44:06.018926044 +0000
+  Change: 2026-11-27 06:44:06.018926044 +0000
+   Birth: 2026-11-27 06:44:06.018926044 +0000
+
+root@vm:/root/fcs_lab$ touch -mt 202210181920.10 File2.txt   # set modify time manually
+root@vm:/root/fcs_lab$ stat File2.txt | tail -5
+  Access: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)
+  Access: 2026-11-27 06:44:06.018926044 +0000
+  Modify: 2022-10-18 19:20:10.000000000 +0000
+  Change: 2026-11-27 06:44:06.022926044 +0000
+   Birth: 2026-11-27 06:44:06.018926044 +0000
+
+root@vm:/root/fcs_lab$ cat makefile
+test.exe: main.o add.o sub.o mul.o
+	gcc -o test.exe main.o add.o sub.o mul.o
+%.o: %.c calc.h
+	gcc -Wall -c $<
+clean:
+	rm -f *.o test.exe
+
+root@vm:/root/fcs_lab$ make
+gcc -Wall -c main.c
+gcc -Wall -c add.c
+gcc -Wall -c sub.c
+gcc -Wall -c mul.c
+gcc -o test.exe main.o add.o sub.o mul.o
+
+root@vm:/root/fcs_lab$ ./test.exe
+add = 16
+sub = 8
+mul = 48
+
+root@vm:/root/fcs_lab$ touch mul.c && make
+gcc -Wall -c mul.c
+gcc -o test.exe main.o add.o sub.o mul.o
+# only mul.o is rebuilt
+
+root@vm:/root/fcs_lab$ make clean
+rm -f *.o test.exe

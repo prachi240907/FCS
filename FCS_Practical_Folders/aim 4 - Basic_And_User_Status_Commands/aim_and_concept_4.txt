@@ -1,0 +1,16 @@
+Student Name: **Prachi**
+Roll No: **2610990729**
+Course: Fundamentals of Computer Science (26CSE0107)
+
+EXPERIMENT 4:
+Basic and user status commands: su, sudo, man, help, history, who, whoami, id, uname, uptime, free, tty, cal, date, hostname, reboot, clear and their options
+
+AIM:
+Introduce Linux system administration, user session management, privilege escalation, system health monitoring, and terminal control commands, developing fundamental skills for auditing user activity and inspecting system resources.
+
+CONCEPT USED:
+- User Identity & Session Management: whoami, id (-u, -g, -G, -n), who (-H/--heading, -b, -a/--all), tty (-s/--silent).
+- Privilege Escalation: su (- or -l/--login, -c/--command), sudo (-u <user>, -i/--login, -l/--list, -v/--validate, -k/--reset-timestamp, /etc/sudoers).
+- System Telemetry & Environment: uname (-a/--all, -s, -r, -m), uptime (-p/--pretty, -s/--since), free (-h/--human, -m, -g, -s <seconds>), hostname (-i, -I, -f), date (-u/--utc, +"%Y-%m-%d %H:%M:%S", -s), cal (-3, -y, -j).
+- Help & History: man ([SECTION], -k apropos, -f whatis), help (-d, -m), history (N, -c, -d <offset>).
+- Terminal Control & Power Management: clear (-x), reboot (-f/--force, -p/--poweroff).

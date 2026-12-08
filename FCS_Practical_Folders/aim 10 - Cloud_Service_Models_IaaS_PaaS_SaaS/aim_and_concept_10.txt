@@ -1,0 +1,15 @@
+Student Name: **Prachi**
+Roll No: **2610990729**
+Course: Fundamentals of Computer Science (26CSE0107)
+
+EXPERIMENT 10:
+Cloud computing service models: IaaS, PaaS and SaaS
+
+AIM:
+Understand the basic concepts of cloud computing service models — IaaS, PaaS, and SaaS — and perform a simple cloud-based practical activity.
+
+CONCEPT USED:
+- IaaS (Infrastructure as a Service): Renting computing infrastructure (VMs, storage, networks, OS) over the Internet; e.g., Google Compute Engine, Amazon EC2.
+- PaaS (Platform as a Service): Developing and deploying applications on a managed platform without managing underlying servers/OS; e.g., Google App Engine, Microsoft Azure App Service.
+- SaaS (Software as a Service): Using complete software applications over the Internet without local installation or infrastructure management; e.g., Gmail, Google Docs, Microsoft 365.
+- Cloud CLI / VM Operations: Google Cloud Console, Compute Engine -> VM Instances -> Create Instance, SSH terminal, pwd, ls, mkdir, cd, echo redirection, cat.

@@ -1,0 +1,128 @@
+Student Name: **Prachi**
+Roll No: **2610990729**
+Course: Fundamentals of Computer Science (26CSE0107)
+
+EXPERIMENT 7 - REMAINING CONTENT (Excluding Screenshots/Images)
+
+Learning Outcomes:
+- Distinguish between local, staged, and committed file states within the Git workflow.
+- Install and configure Git on Linux, macOS, or Windows environments.
+- Initialize a new Git repository (git init) and verify repository tracking status (git status).
+- Stage and commit project changes using git add and git commit with meaningful commit messages.
+- Inspect repository history using git log with various formatting flags (--oneline, --stat, --graph).
+
+Procedure:
+
+1. Installing Git
+- Linux (Ubuntu / Debian):
+  sudo apt update
+  sudo apt install git -y
+- Linux (Fedora / RHEL):
+  sudo dnf install git -y
+- macOS:
+  # Using Homebrew
+  brew install git
+  # Alternatively, trigger the Xcode command line tool installer
+  git --version
+- Windows:
+  1. Download the official installer from git-scm.com.
+  2. Run the executable and follow the setup wizard.
+  3. Keep default options selected (ensuring Git Bash and system PATH integration are checked).
+
+2. Initial One-Time Configuration
+Before creating commits, configure your user identity and default branch name globally across your system:
+  # Set your name and email (included in every commit metadata)
+  git config --global user.name "Your Name"
+  git config --global user.email "your.email@example.com"
+  # Set the default primary branch name to 'main'
+  git config --global init.defaultBranch main
+  # Verify configuration settings
+  git config --list
+
+Hands-On Lab Procedure:
+
+1.1. Repository Initialization: Workspace Setup
+Create a project folder and transform it into a tracked Git repository.
+  mkdir ~/git_demo
+  cd ~/git_demo
+  git init
+
+2.2. Creating and Inspecting Untracked Files: File State Tracking
+Create sample project files and inspect how Git detects untracked changes.
+  echo "# Git Fundamentals Demo" > README.md
+  echo "console.log('Hello Git');" > app.js
+  git status
+
+3.3. Staging Changes for Commit: Staging Area
+Move files from the working directory into the Git Staging Area (Index).
+  git add README.md
+  git add .
+  git status
+
+4.4. Committing Staged Changes: Creating Snapshots
+Record a permanent snapshot of the staged files into the local repository history.
+  git commit -m "Initial commit: Add README.md and app.js"
+  git status
+
+5.5. Modifying Files and Reviewing Differences: Iterative Workflow
+Update existing files, inspect exact modifications before staging, and create a second commit.
+  echo "This lab covers basic Git operations." >> README.md
+  git diff
+  git add README.md
+  git commit -m "docs: Update README with lab summary"
+
+6.6. Viewing Commit History: History Inspection
+Inspect the linear chain of snapshots recorded in the repository.
+  git log
+  git log --oneline
+  git log --stat
+
+Command Reference Summary:
+- git init: Initializes a new empty Git repository in the current directory.
+- git status: Displays the status of working directory and staging area files.
+- git add <file>: Stages specified file changes for the next commit snapshot.
+- git add .: Stages all modified and untracked files in the current working directory.
+- git commit -m "msg": Permanently saves staged changes into repository history.
+- git diff: Shows exact line-by-line differences between working copy and staging area.
+- git log: Displays chronological commit history log.
+- git log --oneline: Displays commit history in a simplified single-line format.
+
+Sample Output (Ubuntu 24.04 cloud VM) - Experiment 7:
+Terminal: root@vm: ~/fcs_lab
+==== Experiment 7: Version control with Git ====
+root@vm:/root/fcs_lab$ git --version
+git version 2.43.0
+root@vm:/root/fcs_lab$ git config --global user.name "Prachi"
+root@vm:/root/fcs_lab$ git config --global user.email "you@example.com"
+root@vm:/root/fcs_lab$ git config --global init.defaultBranch main
+root@vm:/root/fcs_lab$ git config --list | grep -E "user|defaultbranch"
+user.name=Prachi
+user.email=you@example.com
+init.defaultbranch=main
+root@vm:/root/fcs_lab$ mkdir ~/git_demo && cd ~/git_demo && git init
+Initialized empty Git repository in /root/git_demo/.git/
+root@vm:/root/git_demo$ echo "# Git Fundamentals Demo" > README.md
+root@vm:/root/git_demo$ echo "console.log('Hello Git');" > app.js
+root@vm:/root/git_demo$ git status -s
+?? README.md
+?? app.js
+root@vm:/root/git_demo$ git add . && git commit -m "Initial commit: Add README.md and app.js"
+[main (root-commit) fbb6555] Initial commit: Add README.md and app.js
+ 2 files changed, 2 insertions(+)
+ create mode 100644 README.md
+ create mode 100644 app.js
+root@vm:/root/git_demo$ echo "This lab covers basic Git operations." >> README.md
+root@vm:/root/git_demo$ git diff
+diff --git a/README.md b/README.md
+index 919f176..8940b5c 100644
+--- a/README.md
++++ b/README.md
+@@ -1 +1,2 @@
+ # Git Fundamentals Demo
++This lab covers basic Git operations.
+root@vm:/root/git_demo$ git commit -am "docs: Update README with lab summary"
+[main 51ccf85] docs: Update README with lab summary
+ 1 file changed, 1 insertion(+)
+root@vm:/root/git_demo$ git log --oneline
+51ccf85 docs: Update README with lab summary
+fbb6555 Initial commit: Add README.md and app.js

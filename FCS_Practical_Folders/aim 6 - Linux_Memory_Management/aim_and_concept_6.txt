@@ -1,0 +1,15 @@
+Student Name: **Prachi**
+Roll No: **2610990729**
+Course: Fundamentals of Computer Science (26CSE0107)
+
+EXPERIMENT 6:
+Linux memory management commands: Overview, free, vmstat; Memory Allocation System Calls (malloc, sbrk)
+
+AIM:
+Provide an in-depth understanding of Linux virtual memory management architecture, system-wide memory telemetry commands (free, vmstat), user-space memory management (malloc), and low-level kernel system calls (brk, sbrk, mmap), analyzing how memory is allocated and utilized by running processes.
+
+CONCEPT USED:
+- Virtual Memory Architecture: Pages (typically 4 KB), page tables, MMU address translation, lazy allocation / demand paging (minor page faults on write via memset), page cache & buffers.
+- Process Memory Segments & Metrics: Text, Data, BSS, Heap (grows upward via program break), Stack (grows downward), VIRT (Virtual Memory Size), RSS (Resident Set Size), SHR (Shared Memory), /proc/[pid]/maps, pmap.
+- Memory Monitoring Commands: free (-h, -m, -s <sec>, -t; total, used, free, shared, buff/cache, available), vmstat ([INTERVAL] [COUNT]; r, b, swpd, free, buff, cache, si, so, bi, bo, in, cs, us, sy, id, wa).
+- Memory Allocation APIs & System Calls: glibc malloc() arena pools, brk() / sbrk() (program break adjustment for small allocations < 128 KB), mallopt(M_MMAP_THRESHOLD, ...), mmap() / munmap() for large allocations (>= 128 KB).

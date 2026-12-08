@@ -1,0 +1,15 @@
+Student Name: **Prachi**
+Roll No: **2610990729**
+Course: Fundamentals of Computer Science (26CSE0107)
+
+EXPERIMENT 2:
+Basic Commands of Linux OS: Navigation (ls, cd), File manipulation (cp, mv, rm), and Viewing (cat, less), whereis, whatis and their options
+
+AIM:
+Build fundamental command-line interface (CLI) fluency in a Linux environment, enabling navigation of the filesystem hierarchy, safe file management operations, textual data inspection, and retrieval of command locations and manual documentation.
+
+CONCEPT USED:
+- Filesystem Navigation: Absolute vs. relative paths, ls (options: -l, -a, -h, -R, -t), cd (home, ~, .., -, /).
+- File Manipulation & Safe Deletion: cp (options: -r/-R, -i, -v, -u), mv (options: -i, -f, -v, -n), rm (options: -r/-R, -f, -i, -d), mkdir -p, pwd, output redirection (> and >>).
+- Text File Viewing: cat (options: -n, -b, -E, -s), less (options: -N, /pattern, n, N, G, g, q).
+- Command Location & Summaries: whereis (options: -b, -m, -s), whatis (options: -w, -r).

@@ -1,0 +1,14 @@
+Student Name: **Prachi**
+Roll No: **2610990729**
+Course: Fundamentals of Computer Science (26CSE0107)
+
+EXPERIMENT 12:
+Virtualization: creating and using a virtual machine on Oracle VirtualBox
+
+AIM:
+Understand the concept of virtualization by creating and using a virtual machine in a virtualization environment.
+
+CONCEPT USED:
+- System Virtualization: Running multiple isolated virtual computers (VMs) on a single physical host computer with independent OS, CPU, RAM, storage, and network resources.
+- Oracle VirtualBox VM Setup: New VM creation, Linux / Ubuntu (64-bit) selection, RAM allocation (e.g., 2048 MB / 2 GB), virtual hard disk (VDI, dynamically allocated, e.g., 20 GB), Ubuntu ISO installation.
+- Guest Linux CLI Operations: pwd, ls, mkdir, cd, echo redirection, cat, uname -a, free -h.

@@ -1,0 +1,94 @@
+Student Name: **Prachi**
+Roll No: **2610990729**
+Course: Fundamentals of Computer Science (26CSE0107)
+
+EXPERIMENT 9 - REMAINING CONTENT (Excluding Screenshots/Images)
+
+Learning Outcomes:
+- Create and configure a remote repository on GitHub using the web interface.
+- Link a local Git repository to a remote tracking server using git remote add.
+- Publish local commits to a remote branch using git push and set upstream tracking with -u.
+- Clone a remote repository to create a local working copy using git clone.
+- Synchronize local branches with remote updates using git fetch and git pull.
+- Inspect and manage remote connections using git remote -v.
+
+Prerequisites & Authentication Note:
+Before starting, ensure you have:
+1. Installed Git on your local machine.
+2. A GitHub Account (sign up at github.com).
+3. Authentication Setup: GitHub requires either an SSH Key or a Personal Access Token (PAT) for authentication over HTTPS when executing git push.
+
+Procedure:
+
+1. Creating a Remote Repository on GitHub: GitHub Setup
+Create an empty target repository on GitHub's web interface to host your project code.
+1. Log in to GitHub and click the + icon in the upper-right corner -> Select New repository.
+2. Set Repository name: github-sync-demo.
+3. Choose Public or Private.
+4. Uncheck "Add a README file", "Add .gitignore", and "Choose a license" (keeping the remote repository completely empty allows clean initial syncing).
+5. Click Create repository.
+6. Copy the provided HTTPS or SSH repository URL (e.g., https://github.com/username/github-sync-demo.git).
+
+2. Creating and Linking Local Repository: Local Initialization
+Initialize a local directory, commit sample files, and bind the local repository to your new GitHub remote.
+  mkdir ~/github-sync-demo
+  cd ~/github-sync-demo
+  git init
+  echo "# GitHub Synchronization Lab" > README.md
+  echo "console.log('Sync complete!');" > index.js
+  git add .
+  git commit -m "feat: Initial project setup"
+  git branch -M main
+  git remote add origin https://github.com/YOUR_USERNAME/github-sync-demo.git
+  git remote -v
+
+3. Pushing Local Commits to GitHub: Publishing Code
+Upload your local commits to the remote repository and set the default upstream branch.
+  git push -u origin main
+Note: If prompted for credentials when using HTTPS, enter your GitHub username and paste your Personal Access Token (PAT) as the password.
+
+4. Cloning the Remote Repository: Replication
+Simulate working from a second machine by cloning the remote GitHub repository into a separate folder.
+  cd ~
+  git clone https://github.com/YOUR_USERNAME/github-sync-demo.git cloned_project
+  cd ~/cloned_project
+  git log --oneline
+
+5. Making Changes in Cloned Copy and Pushing: Simulating Remote Changes
+Create new commits in the cloned workspace and push them to GitHub.
+  echo "New line added from secondary environment." >> README.md
+  git add README.md
+  git commit -m "docs: Update README from secondary workspace"
+  git push
+
+6. Pulling Remote Updates to Primary Workspace: Synchronization
+Return to your original local repository and retrieve the updates pushed from the second environment.
+  cd ~/github-sync-demo
+  git pull origin main
+  cat README.md
+  git log --oneline
+
+Command Reference Summary:
+- git remote add <name> <url>: Binds a remote URL to a short local alias (usually origin).
+- git remote -v: Lists all configured remote aliases and their URLs (displays fetch and push endpoints).
+- git push <remote> <branch>: Uploads local branch commits to the remote repository; use -u (--set-upstream) on first push.
+- git clone <url> [dir]: Downloads a complete remote repository and sets up tracking; automatically adds origin remote alias.
+- git fetch <remote>: Downloads updates from remote without merging into working files (safe way to inspect incoming changes).
+- git pull <remote> <branch>: Fetches remote changes and automatically merges them into current branch (combination of git fetch + git merge).
+
+Sample Output (Ubuntu 24.04 cloud VM) - Experiment 9:
+Terminal: root@vm: ~/fcs_lab
+=================== Experiment 9: GitHub repository create, push, clone, sync ===================
+root@vm:/root/fcs_lab$ mkdir ~/github-sync-demo && cd ~/github-sync-demo && git init
+Initialized empty Git repository in /root/github-sync-demo/.git/
+root@vm:/root/github-sync-demo$ echo "# GitHub Synchronization Lab" > README.md
+root@vm:/root/github-sync-demo$ echo "console.log('Sync complete!');" > index.js
+root@vm:/root/github-sync-demo$ git add . && git commit -m "feat: Initial project setup"
+[main (root-commit) 9d50c22] feat: Initial project setup
+ 2 files changed, 2 insertions(+)
+ create mode 100644 README.md
+ create mode 100644 index.js
+root@vm:/root/github-sync-demo$ git branch -M main
+(Set GH_USER=<your github username> and re-run: bash fcs_lab_run.sh 9 to do the push/clone steps)
+root@vm:/root/github-sync-demo$ git log --oneline
+9d50c22 feat: Initial project setup

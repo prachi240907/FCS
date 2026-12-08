@@ -1,0 +1,19 @@
+Student Name: **Prachi**
+Roll No: **2610990729**
+Course: Fundamentals of Computer Science (26CSE0107)
+
+EXPERIMENT 1:
+a) Installation: Configuration & Customisations of Linux
+b) Introduction to GCC compiler: Basics of GCC, Compilation of program, Execution of program
+c) Time stamping, Automating the execution using makefile
+
+AIM:
+- 1(a): Install and configure a Linux distribution (e.g., Ubuntu) on a VirtualBox virtual machine and verify basic system settings and VirtualBox Guest Additions.
+- 1(b): Understand the GNU Compiler Collection (GCC) toolchain, how C/C++ source code translates into machine binaries across compilation stages, and how to compile/execute programs and check exit codes.
+- 1(c): Understand file time stamping and automate multi-file C program compilation and execution using a Makefile.
+
+CONCEPT USED:
+- Linux OS & Virtualization: Open-source Unix-like kernel (Linus Torvalds, 1991), GPL, VirtualBox VMs, RAM/CPU/VDI virtual hard disk allocation (dynamically allocated vs. fixed size), ISO booting, Guest Additions.
+- System & Timestamp Commands: lsb_release -a, uname -a, hostnamectl, whoami, date, touch, touch -a, touch -m, touch -t, stat, ls -l, ls -lu, ls -lc, mkdir, cd, cat, nano, vi, rm, rmdir.
+- GCC Toolchain & Compilation Stages: Preprocessing (-E, .i), Compilation (-S, .s), Assembly (-c, .o), Linking (-o), warnings (-Wall), build-essential package (gcc, g++, make), ./a.out execution.
+- Multi-file C Programming & Make Automation: Header files (.h), modular C source files (.c), dependency targets, pattern rules (%.o: %.c), automatic variables ($<), clean target, incremental rebuilding via make.

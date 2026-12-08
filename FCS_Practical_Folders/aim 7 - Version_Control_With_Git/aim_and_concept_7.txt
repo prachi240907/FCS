@@ -1,0 +1,14 @@
+Student Name: **Prachi**
+Roll No: **2610990729**
+Course: Fundamentals of Computer Science (26CSE0107)
+
+EXPERIMENT 7:
+To understand the basic concepts of version control and perform fundamental Git operations such as repository creation, staging, committing, and viewing commit history.
+
+AIM:
+Introduce the principles of Distributed Version Control Systems (DVCS) using Git, providing hands-on experience in initializing repositories, managing file lifecycles across the working directory, staging area, and local repository, and inspecting historical project snapshots.
+
+CONCEPT USED:
+- Distributed Version Control (DVCS) & Three-Tree Workflow: Working directory (untracked / modified), Staging area / Index, Local repository (.git commit snapshots).
+- Git Installation & Configuration: apt/dnf/brew/Windows installer, git --version, git config --global user.name, git config --global user.email, git config --global init.defaultBranch main, git config --list.
+- Core Repository & History Commands: git init, git status (and git status -s), git add <file> / git add ., git commit -m / git commit -am, git diff, git log (--oneline, --stat, --graph).

@@ -1,0 +1,15 @@
+Student Name: **Prachi**
+Roll No: **2610990729**
+Course: Fundamentals of Computer Science (26CSE0107)
+
+EXPERIMENT 5:
+Process creation and management using system calls: fork(), exec(), wait(); parent-child relationships and process lifecycle in Linux
+
+AIM:
+Provide hands-on experience in POSIX process management within a Linux environment using core system calls — fork(), exec(), and wait() — covering process creation, memory space duplication, executable image replacement, parent-child synchronization, and lifecycle states.
+
+CONCEPT USED:
+- Process Creation (fork()): Duplicates calling process into parent and child processes; returns <0 on error, 0 in child, child PID (>0) in parent; pid_t, getpid(), getppid().
+- Executable Image Replacement (exec() / execlp()): Overwrites child process memory image with a new program binary (e.g., ls -l); arguments list terminated with NULL.
+- Process Synchronization & Termination (wait()): Blocks parent until child terminates; inspects termination status using WIFEXITED(status) and WEXITSTATUS(status); exit(), EXIT_FAILURE, sleep().
+- Process Lifecycle & Monitoring: Process states, PID, PPID, ps command (ps -o pid,ppid,stat,cmd -p $$), pstree.

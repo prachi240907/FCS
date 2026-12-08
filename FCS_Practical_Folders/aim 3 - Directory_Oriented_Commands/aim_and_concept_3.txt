@@ -1,0 +1,15 @@
+Student Name: **Prachi**
+Roll No: **2610990729**
+Course: Fundamentals of Computer Science (26CSE0107)
+
+EXPERIMENT 3:
+Directory-oriented commands: cd, pwd, mkdir, rmdir and their options
+
+AIM:
+Equip students with core competencies in navigating and managing the Linux filesystem hierarchy using directory-specific utilities, enabling efficient structure creation, absolute and relative traversal, symbolic link path handling, and safe directory cleanup.
+
+CONCEPT USED:
+- Working Directory Resolution: pwd (-L logical path with symlinks vs. -P physical resolved path), $PWD and $OLDPWD environment variables.
+- Directory Navigation: cd, cd ~, cd .., cd -, cd /, cd -P (physical traversal without following symlinks).
+- Directory Creation & Permissions: mkdir (-p/--parents for nested directories, -m/--mode for permission bits such as 755 / rwxr-xr-x vs. umask, -v/--verbose).
+- Safe Empty Directory Removal: rmdir (-p/--parents for empty parent chain removal, -v/--verbose, --ignore-fail-on-non-empty), symbolic links (ln -s).

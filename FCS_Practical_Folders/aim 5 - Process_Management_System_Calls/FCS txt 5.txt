@@ -1,0 +1,136 @@
+Student Name: **Prachi**
+Roll No: **2610990729**
+Course: Fundamentals of Computer Science (26CSE0107)
+
+EXPERIMENT 5 - REMAINING CONTENT (Excluding Screenshots/Images)
+
+Learning Outcomes:
+- Create child processes using fork() and handle PID return values to branch execution paths between parent and child.
+- Replace a process memory image with a new executable using the exec() family of system calls.
+- Synchronize parent and child processes using wait() / waitpid() to prevent resource leaks and extract child exit status codes.
+- Analyze Linux process lifecycle states, process IDs (PID, PPID), and parent-child hierarchy using system monitoring tools (ps, pstree).
+
+Procedure:
+
+1. Basic Process Creation with fork(): System Call: fork()
+Write a program to spawn a child process and inspect parent/child Process IDs (PID) and Parent Process IDs (PPID).
+
+File: fork_demo.c
+#include <stdio.h>      // For printf() and perror()
+#include <stdlib.h>     // For exit() and EXIT_FAILURE
+#include <unistd.h>     // For fork(), getpid(), and getppid()
+#include <sys/types.h>  // For pid_t
+
+int main() {
+    pid_t pid = fork();
+
+    if (pid < 0) {
+        perror("Fork failed");
+        exit(EXIT_FAILURE);
+    } else if (pid == 0) {
+        // Child execution path
+        printf("[CHILD] PID: %d | Parent PID (PPID): %d\n", getpid(), getppid());
+    } else {
+        // Parent execution path
+        printf("[PARENT] PID: %d | Spawned Child PID: %d\n", getpid(), pid);
+    }
+    return 0;
+}
+
+Compile and run:
+  gcc -Wall fork_demo.c -o fork_demo
+  ./fork_demo
+
+2. Replacing Process Image with exec(): System Call: exec()
+Use execlp() in the child process to overwrite its memory address space with a new program binary (e.g., /bin/ls).
+
+File: exec_demo.c
+#include <stdio.h>      // For printf() and perror()
+#include <stdlib.h>     // For exit() and EXIT_FAILURE
+#include <unistd.h>     // For fork() and execlp()
+#include <sys/types.h>  // For pid_t
+
+int main() {
+    pid_t pid = fork();
+
+    if (pid < 0) {
+        perror("Fork failed");
+        exit(EXIT_FAILURE);
+    } else if (pid == 0) {
+        printf("[CHILD] Replacing process image with 'ls -l'...\n");
+        // execlp replaces child code. Arguments: (file, arg0, arg1, ..., NULL)
+        execlp("ls", "ls", "-l", NULL);
+        // Reached ONLY if execlp fails
+        perror("execlp failed");
+        exit(EXIT_FAILURE);
+    } else {
+        printf("[PARENT] Child spawned. Parent continuing execution...\n");
+    }
+    return 0;
+}
+
+Compile and run:
+  gcc -Wall exec_demo.c -o exec_demo
+  ./exec_demo
+
+3. Parent-Child Synchronization with wait(): System Call: wait()
+Synchronize execution so the parent blocks until the child finishes, then read the child's termination status.
+
+File: wait_demo.c
+#include <stdio.h>      // For printf() and perror()
+#include <stdlib.h>     // For exit() and EXIT_FAILURE
+#include <unistd.h>     // For fork() and sleep()
+#include <sys/types.h>  // For pid_t
+#include <sys/wait.h>   // For wait(), WIFEXITED(), and WEXITSTATUS()
+
+int main() {
+    int status;
+    pid_t pid = fork();
+
+    if (pid < 0) {
+        perror("Fork failed");
+        exit(EXIT_FAILURE);
+    } else if (pid == 0) {
+        printf("[CHILD] Working... sleeping for 2 seconds.\n");
+        sleep(2);
+        printf("[CHILD] Exiting with status code 42.\n");
+        exit(42);
+    } else {
+        printf("[PARENT] Waiting for child (PID: %d) to complete...\n", pid);
+        pid_t terminated_child = wait(&status);
+        if (WIFEXITED(status)) {
+            printf("[PARENT] Child PID %d finished normally with exit code: %d\n",
+                   terminated_child, WEXITSTATUS(status));
+        }
+    }
+    return 0;
+}
+
+Compile and run:
+  gcc -Wall wait_demo.c -o wait_demo
+  ./wait_demo
+
+Sample Output (Ubuntu 24.04 cloud VM) - Experiment 5:
+Terminal: root@vm: ~/fcs_lab
+==== Experiment 5: Process creation & management - fork(), exec(), wait() ====
+root@vm:/root/fcs_lab$ gcc -Wall fork_demo.c -o fork_demo && ./fork_demo
+Child: PID = 802, Parent PID = 801
+Parent: PID = 801, Child PID = 802
+
+root@vm:/root/fcs_lab$ gcc -Wall exec_demo.c -o exec_demo && ./exec_demo | head -8
+total 88
+-rw-r--r-- 1 root root    12 Oct 18  2022 File2.txt
+-rw-r--r-- 1 root root    40 Nov 27 06:44 add.c
+-rw-r--r-- 1 root root    57 Nov 27 06:44 calc.h
+-rwxr-xr-x 1 root root 16096 Nov 27 06:44 exec_demo
+-rw-r--r-- 1 root root   192 Nov 27 06:44 exec_demo.c
+-rwxr-xr-x 1 root root 16176 Nov 27 06:44 fork_demo
+-rw-r--r-- 1 root root   376 Nov 27 06:44 fork_demo.c
+
+root@vm:/root/fcs_lab$ gcc -Wall wait_demo.c -o wait_demo && ./wait_demo
+Child (PID 820) working...
+Parent (PID 819): child 820 exited with status 7
+
+root@vm:/root/fcs_lab$ ps -o pid,ppid,stat,cmd -p $$
+  PID  PPID STAT CMD
+  788   787 S    bash fcs_lab_run.sh 5
